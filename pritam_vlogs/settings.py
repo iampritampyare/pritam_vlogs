@@ -58,11 +58,11 @@ WSGI_APPLICATION = "pritam_vlogs.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": "mcqforge_iampritampyare_vlogs",
-        "USER": "mcqforge_pritamvlogs",
-        "PASSWORD": "nA0}]aJuT{_T",
-        "HOST": "localhost",
-        "PORT": "3306",
+        "NAME": os.getenv("DB_NAME", "mcqforge_iampritampyare_vlog"),
+        "USER": os.getenv("DB_USER", "mcqforge_pritamvlogs"),
+        "PASSWORD": os.getenv("DB_PASSWORD", "nA0}]aJuT{_T"),
+        "HOST": os.getenv("DB_HOST", "localhost"),
+        "PORT": os.getenv("DB_PORT", "3306"),
     }
 }
 
