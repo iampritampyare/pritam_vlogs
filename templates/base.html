@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pritam Vlogs{% endblock %}</title>
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent: #bb86fc;
+            --border: #333;
+            --tab-active: #e0e0e0;
+            --tab-inactive: #757575;
+            --header-bg: rgba(18, 18, 18, 0.95);
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-color: #ffffff;
+            --card-bg: #f5f5f5;
+            --text-primary: #121212;
+            --text-secondary: #666666;
+            --accent: #6200ee;
+            --border: #e0e0e0;
+            --tab-active: #000000;
+            --tab-inactive: #888888;
+            --header-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Tabs */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+        }
+
+        .tabs-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            padding: 0 10px;
+        }
+
+        .tab {
+            padding: 15px 20px;
+            color: var(--tab-inactive);
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s;
+            text-transform: capitalize;
+        }
+
+        .tab.active {
+            color: var(--tab-active);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            right: 20px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Post Card */
+        .post-card {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s, border-color 0.3s;
+        }
+
+        .post-card:active {
+            background-color: var(--card-bg);
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .post-category {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .post-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 5px 0 8px;
+            color: var(--text-primary);
+        }
+
+        .post-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Post Detail */
+        .post-detail {
+            padding: 20px;
+        }
+
+        .post-detail .post-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .post-content {
+            margin-top: 20px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .back-nav {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            justify-content: space-between;
+        }
+
+        /* Infinite Scroll / Load More */
+        .pagination {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .load-more-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    {% block content %}{% endblock %}
+
+    <!-- Politics Disclaimer Modal -->
+    <div id="politics-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+        <div
+            style="background: var(--card-bg); padding: 20px; border-radius: 10px; max-width: 80%; text-align: center; border: 1px solid var(--border);">
+            <h3 style="color: var(--text-primary);">Disclaimer</h3>
+            <p style="color: var(--text-secondary);">This is what I think. I do not support any political party. It's
+                just an unbiased opinion.</p>
+            <button onclick="closePoliticsModal()"
+                style="background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">I
+                Understand</button>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Check local storage
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        updateIcon(savedTheme);
+
+        function updateIcon(theme) {
+            if (toggleBtn) {
+                toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        }
+
+        // Expose function globally so buttons can call it
+        window.toggleTheme = toggleTheme;
+
+        // Politics Modal Logic
+        function showPoliticsModal(event, url) {
+            event.preventDefault();
+            const modal = document.getElementById('politics-modal');
+            modal.style.display = 'flex';
+
+            // Store the URL to navigate to after acceptance
+            modal.dataset.targetUrl = url;
+        }
+
+        function closePoliticsModal() {
+            const modal = document.getElementById('politics-modal');
+            modal.style.display = 'none';
+            const url = modal.dataset.targetUrl;
+            if (url) {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+
+</html>

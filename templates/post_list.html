@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header>
+    <div class="nav-header" style="justify-content: center; position: relative;">
+        <div class="nav-title">Pritam Vlogs</div>
+        <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()"
+            style="position: absolute; right: 15px;">☀️</button>
+    </div>
+    <div class="tabs-container">
+        <div class="tabs">
+            <a href="{% url 'home' %}" class="tab {% if current_tab == 'all' %}active{% endif %}">All</a>
+            {% for cat in categories %}
+            <a href="{% url 'category_list' cat.slug %}" class="tab {% if current_tab == cat.slug %}active{% endif %}"
+                {% if cat.show_disclaimer %}onclick="showPoliticsModal(event, this.href); return false;" {% endif %}>
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</header>
+
+<main>
+    {% for post in posts %}
+    <a href="{% url 'post_detail' post.slug %}">
+        <div class="post-card">
+            <div class="post-meta">
+                {% if post.category %}
+                <span class="post-category">{{ post.category.name }}</span>
+                <span>•</span>
+                {% endif %}
+                <span>{{ post.created_at|date:"M d, Y" }}</span>
+            </div>
+            <h2 class="post-title">{{ post.title }}</h2>
+            <p class="post-excerpt">{{ post.content|truncatechars:150 }}</p>
+        </div>
+    </a>
+    {% empty %}
+    <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
+        <p>No posts found.</p>
+    </div>
+    {% endfor %}
+</main>
+{% endblock %}

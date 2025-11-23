@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header>
+    <div class="back-nav">
+        <a href="javascript:history.back()">← Back</a>
+        <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+</header>
+
+<main>
+    <article class="post-detail">
+        <div class="post-meta">
+            {% if post.category %}
+            <span class="post-category">{{ post.category.name }}</span>
+            <span>•</span>
+            {% endif %}
+            <span>{{ post.created_at|date:"M d, Y" }}</span>
+        </div>
+        <h1 class="post-title">{{ post.title }}</h1>
+        <div class="post-content">
+            {{ post.content|linebreaks }}
+        </div>
+    </article>
+</main>
+{% endblock %}
